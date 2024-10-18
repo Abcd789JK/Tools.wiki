@@ -1,1 +1,64 @@
 # Linux 安装 mihomo 教程
+
+> 温馨提示：
+>
+> 1.认真看教程，认真看教程，认真看教程，重要事情说三次！
+>
+> 2.支持 tun 和 tproxy 两种模式，看你心情选择。理论上 TUN 占用高那么一丢丢！
+>
+> 3.本脚本支持 Debian 和 Ubuntu 系统
+
+## TUN 模式教程 {注意：好像需要直通（PVE 虚拟机下操作）}
+
+### 1.开启 tun
+
+### 1.1.在 PVE 虚拟机创建 LXC 容器，创建完成以后不要 启动虚拟机
+
+### 1.2.选择刚刚创建的 LXC 容器，鼠标依次点击，资源 - 添加 - Device Passthrough 如下图
+
+![image](https://github.com/user-attachments/assets/f185b446-cc76-4337-817b-0139f688445f)
+
+### 1.3.在里面填入下面代码 效果如下
+
+```bash
+/dev/net/tun
+```
+
+![image](https://github.com/user-attachments/assets/7ad8bb51-d593-439a-9fdf-2649d3f44e82)
+
+## TProxy 模式 不需要其他额外操作，下面步骤都一样
+
+### 2.启动容器，使用下面命令，一键换源
+
+```bash
+cat << EOF > /etc/apt/sources.list
+deb https://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm main contrib non-free non-free-firmware
+deb https://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm-updates main contrib non-free non-free-firmware
+deb https://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm-backports main contrib non-free non-free-firmware
+deb https://mirrors.tuna.tsinghua.edu.cn/debian-security bookworm-security main contrib non-free non-free-firmware
+EOF
+```
+
+### 3.因为 PVE 虚拟机容器，默认是没有开启远程 root 登录，如需开启使用下面命令
+
+```bash
+echo "PermitRootLogin yes" >> /etc/ssh/sshd_config && systemctl restart sshd
+```
+
+### 4.更新系统
+
+```bash
+apt-get update && apt-get full-upgrade -y
+```
+
+### 5.安装必须插件
+
+```bash
+apt-get install -y curl git wget nano
+```
+
+### 前期工作准备完毕，下面使用一键脚本安装 mihomo
+
+```bash
+wget -O install.sh --no-check-certificate https://raw.githubusercontent.com/Abcd789JK/Tools/refs/heads/main/Script/mihomo/install.sh && chmod +x install.sh && ./install.sh
+```
