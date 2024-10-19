@@ -62,3 +62,9 @@ apt-get install -y curl git wget nano
 ```bash
 wget -O install.sh --no-check-certificate https://raw.githubusercontent.com/Abcd789JK/Tools/refs/heads/main/Script/mihomo/install.sh && chmod +x install.sh && ./install.sh
 ```
+
+### CDN 版本
+
+```bash
+wget -O installcdn.sh --no-check-certificate https://raw.githubusercontent.com/Abcd789JK/Tools/refs/heads/main/Script/mihomo/installcdn.sh && chmod +x installcdn.sh && ./installcdn.sh
+```
