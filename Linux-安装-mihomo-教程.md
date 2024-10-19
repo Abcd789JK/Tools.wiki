@@ -8,9 +8,9 @@
 >
 > 3.本脚本支持 Debian 和 Ubuntu 系统
 
-## TUN 模式教程 { 注意：好像需要直通（PVE 虚拟机下操作）}
+## TUN 模式教程 {注意：好像需要直通（PVE 虚拟机下操作）}
 
-### 1.开启 tun
+### 1.PVE 8.X 开启 tun
 
 ### 1.1.在 PVE 虚拟机创建 LXC 容器，创建完成以后不要 启动虚拟机
 
@@ -25,6 +25,25 @@
 ```
 
 ![image](https://github.com/user-attachments/assets/7ad8bb51-d593-439a-9fdf-2649d3f44e82)
+
+### 1.3.如果你是 PVE 7.X 开启 TUN ，如下操作
+
+#### 1.3.1.在 PVE 里面，依次 节点 - Shell 里面执行，如下图位置
+
+![image](https://github.com/user-attachments/assets/ba043dca-b12b-4b92-963c-4f809305ec11)
+
+#### 1.3.2.下面的 LXCID 修改成你的实际 ID (比如，我是 100 就改成 nano /etc/pve/lxc/100.conf)
+
+```bash
+nano /etc/pve/lxc/LXCID.conf
+```
+
+#### 1.3.3.粘贴下面代码，然后用 Ctrl+X 保存，输入 Y 确认
+
+```bash
+lxc.cgroup2.devices.allow: c 10:200 rwm
+lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file
+```
 
 ## TProxy 模式 不需要其他额外操作，下面步骤都一样
 
