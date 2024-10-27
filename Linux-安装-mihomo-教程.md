@@ -78,16 +78,8 @@ apt-get install -y curl git wget nano
 
 ### 前期工作准备完毕，下面使用一键脚本安装 mihomo
 
-```bash
-wget -O install.sh --no-check-certificate https://raw.githubusercontent.com/Abcd789JK/Tools/main/Script/mihomo/install.sh && chmod +x install.sh && ./install.sh
-```
-
-### CDN 版本
+#### 已经加入自动识别网络环境功能，确保你的设备能正常联网就行
 
 ```bash
-wget -O installcdn.sh --no-check-certificate https://raw.githubusercontent.com/Abcd789JK/Tools/main/Script/mihomo/intallcdn.sh && chmod +x installcdn.sh && ./installcdn.sh
-```
-
-```bash
-wget -O installcdn.sh --no-check-certificate https://gh-proxy.com/https://raw.githubusercontent.com/Abcd789JK/Tools/main/Script/mihomo/intallcdn.sh && chmod +x installcdn.sh && ./installcdn.sh
+wget -O install.sh --no-check-certificate https://raw.githubusercontent.com/Abcd789JK/Tools/refs/heads/main/Script/mihomo/install.sh && chmod +x install.sh && ./install.sh
 ```
