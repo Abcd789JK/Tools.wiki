@@ -83,3 +83,17 @@ apt-get install -y curl git wget nano
 ```bash
 wget -O install.sh --no-check-certificate https://raw.githubusercontent.com/Abcd789JK/Tools/refs/heads/main/Script/mihomo/install.sh && chmod +x install.sh && ./install.sh
 ```
+
+## 手动检查、排错
+
+### 使用以下命令，检查 mihomo 的运行状况
+
+```bash
+systemctl status mihomo
+```
+
+### 使用以下命令，检查 mihomo 的运行日志
+
+```bash
+journalctl -u mihomo -o cat -e
+```
