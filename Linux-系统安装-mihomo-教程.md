@@ -1,4 +1,4 @@
-# Linux 安装 mihomo 教程
+# Linux 系统安装 mihomo 教程
 
 > 温馨提示：
 >
