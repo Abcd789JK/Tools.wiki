@@ -97,3 +97,9 @@ systemctl status mihomo
 ```bash
 journalctl -u mihomo -o cat -e
 ```
+
+### Beta 版本（我自己测试用的，不建议安装此版本）
+
+```bash
+wget -O install.sh --no-check-certificate https://raw.githubusercontent.com/Abcd789JK/Tools/refs/heads/main/Script/Beta/mihomo/install.sh && chmod +x install.sh && ./install.sh
+```
