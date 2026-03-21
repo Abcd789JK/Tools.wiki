@@ -17,5 +17,6 @@ echo "Asia/Hong_Kong" > /etc/timezone
 
 ## Debian 系统
 ```bash
+apt update && apt install -y tzdata && \
 timedatectl set-timezone Asia/Hong_Kong
 ```
