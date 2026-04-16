@@ -1,22 +1,22 @@
-# Linux 系统设置上海时区教程
+# Linux 系统设置时区
 
-## 支持 Debian Ubuntu alpine 系统
+## 支持 Debian Ubuntu 系统
 
 ```bash
-cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
-echo "Asia/Shanghai" | tee /etc/timezone > /dev/null
+# 二选一
+apt update && apt install -y tzdata && \
+timedatectl set-timezone Asia/Hong_Kong
+
+ln -sf /usr/share/zoneinfo/Asia/Hong_Kong /etc/localtime
+echo "Asia/Hong_Kong" > /etc/timezone
+
 ```
 
-## Alpine 系统
+## 支持 alpine 系统
 
 ```bash
 apk add --no-cache tzdata && \
-cp /usr/share/zoneinfo/Asia/Hong_Kong /etc/localtime && \
+ln -sf /usr/share/zoneinfo/Asia/Hong_Kong /etc/localtime && \
 echo "Asia/Hong_Kong" > /etc/timezone
-```
 
-## Debian 系统
-```bash
-apt update && apt install -y tzdata && \
-timedatectl set-timezone Asia/Hong_Kong
 ```
